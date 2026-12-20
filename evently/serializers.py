@@ -1,19 +1,22 @@
 from rest_framework.serializers import ModelSerializer
-from .models import *
+
+from .models import Category, Events, Request
 
 
 class CategorySerializer(ModelSerializer):
     class Meta:
-        models = Category
+        model = Category
         fields = '__all__'
+
+
+class EventsSerializer(ModelSerializer):
+    class Meta:
+        model = Events
+        fields = '__all__'
+
 
 class RequestSerializer(ModelSerializer):
     class Meta:
-        models = Request
+        model = Request
         fields = '__all__'
-        
-class Eventsserializer(ModelSerializer):
-    class Meta:
-        models = Events
-        read_only_fields = '__all__'
-        
+        read_only_fields = ['user', 'created_at']
